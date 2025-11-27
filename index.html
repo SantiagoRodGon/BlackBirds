@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checklist VTOL - Prevuelo</title>
+  <style>
+    /* Base */
+    body {
+      margin: 0;
+      font-family: Inter, Arial, serif;
+      background: white;
+      color: #002fff
+    }
+
+    header {
+      position: relative;
+      padding: 18px 20px 0 20px;
+      text-align: center
+    }
+
+    header img {
+      position: absolute;
+      top: 10px
+    }
+
+    #leftLogo {
+      left: 20px;
+      width: 200px;
+      height: 150px;
+    }
+
+    #rightLogo {
+      right: 20px;
+      width: 160px;
+      height: auto
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px
+    }
+
+    h1 {
+      margin-top: 60px;
+      text-align: center;
+      font-family: serif;
+      font-size: 3rem;
+    }
+
+    h2 {
+      margin: 6px 0 18px;
+      text-align: center;
+      font-family: serif;
+      color: #000000;
+      font: 1rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 100%;
+      margin-left: 0%;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      margin-bottom: 22px
+    }
+
+    @media(max-width:820px) {
+      .card {
+        width: 100%;
+        margin-left: 0
+      }
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1rem;
+      color: #000000;
+    }
+
+    .division-title {
+      font-weight: 900;
+      margin-bottom: 10px;
+      font-size: 1.15rem
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px
+    }
+
+    @media(max-width:820px) {
+      .row {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    .item {
+      display: flex;
+      gap: 5px;
+      align-items: flex-start;
+      padding: 10px;
+      margin-bottom: 5px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: #cacaca
+    }
+
+    .item.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+      background-color: #baf5ae;
+    }
+
+    .item textarea {
+      flex: 1;
+      resize: none;
+      min-height: 40px;
+      height: auto;
+      overflow: visible;
+      font-size: large;
+      border: 0;
+      background: transparent;
+      white-space: normal;
+      overflow-wrap: break-word;
+      padding-top: 4px;
+    }
+
+    button,
+    .btn {
+      background: #e7e7e7;
+      border: 1px solid #ccc;
+      padding: 7px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 0.9rem
+    }
+
+    @media(max-width: 600px) {
+
+      #leftLogo,
+      #rightLogo {
+        position: static;
+        display: block;
+        margin: 0 auto 10px auto;
+      }
+
+      header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h1 {
+        margin-top: 20px;
+        font-size: 1.3rem;
+        padding: 0 10px;
+      }
+
+      h2 {
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+
+      .card {
+        padding: 10px;
+      }
+
+      .row {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img id="leftLogo" src="imgs/bblogo.png" alt="logo izquierda">
+    <img id="rightLogo" src="imgs/logoitesm.png" alt="logo derecha">
+  </header>
+
+  <div class="container">
+    <h1>Checklist pre/post-vuelo | BlackBirds | Ingeniería Aeronáutica 2025</h1>
+    <h2>Checklist creado para la concentración de Ingeniería Aeronáutica</h2>
+
+    <!-- CARD 1: HARDWARE -->
+    <section class="card" id="card_hw">
+      <div class="division-title">CHECKLIST PRE-VUELO</div>
+      <div class="section-title">Hardware</div>
+      <div class="muted" style="margin-bottom:10px">Revisión física del dron y sus componentes.</div>
+      <div class="row">
+        <div>
+          <ul id="checklist1" class="checklist" aria-live="polite"></ul>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <input id="newItem1" type="text" placeholder="Nuevo parámetro">
+            <button id="add1" class="btn">Añadir</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Progreso</div>
+          <div id="summary1">0 / 0 completadas</div>
+          <div style="margin-top:12px">
+            <button id="save1" class="btn">Guardar</button>
+            <button id="clear1" class="btn" style="margin-top:8px">Limpiar completadas</button>
+            <button id="reset1" class="btn" style="margin-top:8px">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 2: SOFTWARE -->
+    <section class="card" id="card_sw">
+      <div class="section-title">Software</div>
+      <div class="muted" style="margin-bottom:10px">Revisión de firmware, parámetros y configuraciones.</div>
+      <div class="row">
+        <div>
+          <ul id="checklist2" class="checklist" aria-live="polite"></ul>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <input id="newItem2" type="text" placeholder="Nuevo parámetro">
+            <button id="add2" class="btn">Añadir</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Progreso</div>
+          <div id="summary2">0 / 0 completadas</div>
+          <div style="margin-top:12px">
+            <button id="save2" class="btn">Guardar</button>
+            <button id="clear2" class="btn" style="margin-top:8px">Limpiar completadas</button>
+            <button id="reset2" class="btn" style="margin-top:8px">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 3: POST-VUELO -->
+    <section class="card" id="card_a">
+      <div class="division-title">CHECKLIST DE POST-VUELO</div>
+      <div class="section-title">Aterrizaje</div>
+      <div class="muted" style="margin-bottom:10px">Checklist después de volar.</div>
+      <div class="row">
+        <div>
+          <ul id="checklist3" class="checklist" aria-live="polite"></ul>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <input id="newItem3" type="text" placeholder="Nuevo parámetro">
+            <button id="add3" class="btn">Añadir</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Progreso</div>
+          <div id="summary3">0 / 0 completadas</div>
+          <div style="margin-top:12px">
+            <button id="save3" class="btn">Guardar</button>
+            <button id="clear3" class="btn" style="margin-top:8px">Limpiar completadas</button>
+            <button id="reset3" class="btn" style="margin-top:8px">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function createChecklist(opts) {
+      const { key, listElId, inputId, addBtnId, saveBtnId, clearBtnId, resetBtnId, summaryId, defaults } = opts;
+      const listEl = document.getElementById(listElId);
+      const inputEl = document.getElementById(inputId);
+      const addBtn = document.getElementById(addBtnId);
+      const saveBtn = document.getElementById(saveBtnId);
+      const clearBtn = document.getElementById(clearBtnId);
+      const resetBtn = document.getElementById(resetBtnId);
+      const summaryEl = document.getElementById(summaryId);
+      let items = [];
+
+      function load() {
+        const raw = localStorage.getItem(key);
+        if (raw) { try { items = JSON.parse(raw); } catch { items = defaults.slice() } }
+        else items = defaults.slice();
+        render();
+      }
+
+      function save() { localStorage.setItem(key, JSON.stringify(items)); updateSummary(); }
+
+      function updateSummary() { summaryEl.textContent = `${items.filter(i => i.done).length} / ${items.length} completadas`; }
+
+      function render() {
+        listEl.innerHTML = '';
+        items.forEach((it, idx) => {
+          const li = document.createElement('li');
+          li.className = 'item' + (it.done ? ' done' : '');
+          li.draggable = true;
+          li.dataset.index = idx;
+
+          /* ---------------------------- */
+          /*  AREA DE TEXTO MODIFICADA   */
+          /* ---------------------------- */
+          li.innerHTML = `
+            <input type="checkbox" ${it.done ? 'checked' : ''}>
+            <textarea>${escapeHtml(it.text)}</textarea>
+            <button class="btn del">🗑</button>
+          `;
+
+          const chk = li.querySelector('input[type=checkbox]');
+          const txt = li.querySelector('textarea');
+          const del = li.querySelector('.del');
+
+          /* Ajustar altura automática */
+          txt.style.height = 'auto';
+          txt.style.height = txt.scrollHeight + 'px';
+
+          txt.addEventListener('input', () => {
+            txt.style.height = 'auto';
+            txt.style.height = txt.scrollHeight + 'px';
+            it.text = txt.value;
+            save();
+          });
+
+          txt.addEventListener('change', () => {
+            it.text = txt.value;
+            save();
+          });
+
+          chk.addEventListener('change', () => {
+            it.done = chk.checked;
+            li.classList.toggle('done', it.done);
+            save();
+          });
+
+          del.addEventListener('click', () => {
+            items.splice(idx, 1);
+            render();
+            save();
+          });
+
+          li.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', idx);
+            li.style.opacity = 0.5;
+          });
+          li.addEventListener('dragend', () => { li.style.opacity = 1 });
+          li.addEventListener('dragover', e => { e.preventDefault() });
+          li.addEventListener('drop', e => {
+            e.preventDefault();
+            const from = parseInt(e.dataTransfer.getData('text/plain'));
+            const to = idx;
+            if (from === to) return;
+            const [m] = items.splice(from, 1);
+            items.splice(to, 0, m);
+            save();
+            render();
+          });
+
+          listEl.appendChild(li);
+        });
+        updateSummary();
+      }
+
+      function addItem(text) { if (!text || !text.trim()) return; items.push({ text: text.trim(), done: false }); inputEl.value = ''; render(); save(); }
+      function reset() { if (!confirm('Restablecer lista por defecto?')) return; items = defaults.slice(); save(); render(); }
+      function clearDone() { items = items.filter(i => !i.done); save(); render(); }
+
+      addBtn.addEventListener('click', () => addItem(inputEl.value));
+      inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') addItem(inputEl.value) });
+      saveBtn.addEventListener('click', () => save());
+      clearBtn.addEventListener('click', () => clearDone());
+      resetBtn.addEventListener('click', () => reset());
+
+      load();
+      return { load, save, addItem };
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    /* Defaults */
+    const DEFAULT_HW = [
+      { text: 'Inspección física del fuselaje, alas y empenaje.', done: false },
+      { text: 'Inspección de la integridad de las hélices.', done: false },
+      { text: 'Inspección de la integridad de las superficies de control.', done: false },
+      { text: 'Revisión visual de daños en el fuselaje y componentes.', done: false },
+      { text: "Revisión de sensores. Mover el avión para verificar que los sensores responden.", done: false },
+      { text: "Motor. Hacer una prueba de motor para verificar su funcionamiento.", done: false },
+      { text: "Componentes internos. Revisar que los componentes internos estén bien sujetados.", done: false },
+      { text: 'Centro de gravedad. Verificar que el centro de gravedad esté óptimamente posicionado.', done: false },
+      { text: 'Limpiar lentes de la cámara.', done: false },
+      { text: 'Conexión de la batería. Conectar la batería.', done: false },
+      { text: "Poner en tierra (Home).", done: false },
+      { text: "Revisión del viento. Orientar el avión hacia el viento.", done: false },
+      { text: "Armado. Armar el avión y alejarse.", done: false }
+    ];
+
+    const DEFAULT_SW = [
+      { text: 'Verificar firmware y parámetros.', done: false },
+      { text: "Confirmar conexión de telemetría, estación en tierra y control remoto.", done: false },
+      { text: 'Verificar información del HUD en Mission Planner (Verificar sensores si es que hay fallas).', done: false },
+      { text: "Verificar plan de vuelo: Altitud.", done: false },
+      { text: "Verificar plan de vuelo: Waypoints.", done: false },
+      { text: "Verificar plan de vuelo: Transiciones.", done: false },
+      { text: "Verificar plan de vuelo: Radio de giro.", done: false },
+      { text: "Verificar plan de vuelo: Home", done: false },
+      { text: "Revisión de cámara: Encendido.", done: false },
+      { text: "Revisión de cámara: Conectividad.", done: false },
+      { text: "Verificar estabilización moviendo la aeronave.", done: false },
+      { text: "Confirmar el plan de vuelo. ÚLTIMA OPORTUNIDAD.", done: false },
+      { text: "Armado. Armar el avión.", done: false },
+      { text: "Alejarse de la aeronave.", done: false }
+    ];
+
+    const DEFAULT_PV = [
+      { text: 'Confirmar que la aeronave NO ESTÁ ARMADA.', done: false },
+      { text: 'Tomar una foto del avión. Si se estrelló, tomar fotos del daño ANTES de interactuar.', done: false },
+      { text: 'Desconectar la batería.', done: false },
+      { text: 'Inspección física completa.', done: false },
+      { text: 'Revisar electrónica y sensores.', done: false },
+      { text: 'Revisar la integridad de las hélices.', done: false },
+      { text: 'Inspeccionar y respaldar datos.', done: false },
+      { text: 'Subir datos a la carpeta del proyecto.', done: false },
+      { text: 'Cargar baterías.', done: false },
+      { text: 'Limpiar la lente de cámara.', done: false },
+      { text: 'Limpiar la zona de trabajo.', done: false },
+      { text: 'Guardar aeronave correctamente.', done: false }
+    ];
+
+    const hw = createChecklist({
+      key: 'vtol_hw_v1', listElId: 'checklist1', inputId: 'newItem1',
+      addBtnId: 'add1', saveBtnId: 'save1', clearBtnId: 'clear1',
+      resetBtnId: 'reset1', summaryId: 'summary1', defaults: DEFAULT_HW
+    });
+
+    const sw = createChecklist({
+      key: 'vtol_sw_v1', listElId: 'checklist2', inputId: 'newItem2',
+      addBtnId: 'add2', saveBtnId: 'save2', clearBtnId: 'clear2',
+      resetBtnId: 'reset2', summaryId: 'summary2', defaults: DEFAULT_SW
+    });
+
+    const pv = createChecklist({
+      key: 'vtol_pv_v1', listElId: 'checklist3', inputId: 'newItem3',
+      addBtnId: 'add3', saveBtnId: 'save3', clearBtnId: 'clear3',
+      resetBtnId: 'reset3', summaryId: 'summary3', defaults: DEFAULT_PV
+    });
+
+  </script>
+</body>
+
+</html>
